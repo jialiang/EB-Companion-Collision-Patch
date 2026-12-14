@@ -1,5 +1,7 @@
 # Esoteric Ebb Companion Collision Patch
 
+![Preview screenshot](https://github.com/jialiang/EB-Companion-Collision-Patch/blob/master/preview.png?raw=true)
+
 This patch makes collision between the cleric and companions less likely.
 
 ## How It Works
