@@ -1,0 +1,12 @@
+# Normalise line endings in the repo, check out native on each platform.
+* text=auto
+
+*.md text
+*.txt text
+
+# cmd.exe parses these itself and LF-only endings can break it.
+*.bat text eol=crlf
+
+# Patches are checked by hash, so not one byte may change.
+*.xdelta binary
+*.exe binary
