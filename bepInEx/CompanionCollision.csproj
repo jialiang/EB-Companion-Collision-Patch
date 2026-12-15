@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>EsotericEbb.CompanionCollision</AssemblyName>
+    <RootNamespace>CompanionCollision</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      https://nuget.bepinex.dev/v3/index.json;
+      https://nuget.samboy.dev/v3/index.json
+    </RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GameFolder>C:\Program Files (x86)\Steam\steamapps\common\Esoteric Ebb</GameFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference
+      Include="BepInEx.Unity.IL2CPP"
+      Version="6.0.0-be.738"
+      IncludeAssets="compile" />
+
+    <Reference
+      Include="Assembly-CSharp;Il2Cppmscorlib;UnityEngine.AIModule;UnityEngine.CoreModule"
+      HintPath="$(GameFolder)\BepInEx\interop\%(Identity).dll"
+      Private="false" />
+  </ItemGroup>
+
+</Project>

@@ -4,6 +4,8 @@
 
 This patch makes collision between the cleric and companions less likely.
 
+3 install methods are provided: xdelta, Python or BepInEx. The first two modify game files directly while BepInEx does not. Use only one of the methods, do not mix.
+
 ## How It Works
 
 In the game, the cleric has an avoidance priority of 50 while Snell and Ettir have 2 and 3 respectively. Lower number means higher priority.
@@ -50,7 +52,31 @@ This patch also increases the radius of the cleric and his companions from 0.25m
 
 1. Copy and replace with the backups in the folder `companion-patch-backup`. These were automatically created during installation.
 
+## BepInEx
+
+### Requirements
+
+- [BepInEx Bleeding Edge (BE) builds](https://builds.bepinex.dev/projects/bepinex_be), BepInEx-Unity.IL2CPP-win-x64 738 and above.
+- Internet connection because BepInEx downloads Unity libraries to set itself up on first launch.
+
+### Install
+
+1. Extract the BepInEx zip into the same folder as `Esoteric Ebb.exe`.
+2. Copy `EsotericEbb.CompanionCollision.dll` into `BepInEx/plugins` (Get it from [Releases](https://github.com/jialiang/EB-Companion-Collision-Patch/releases)).
+
+### Uninstall
+
+1. Delete `EsotericEbb.CompanionCollision.dll` from `BepInEx/plugins`.
+2. To remove BepInEx, delete the folders `BepInEx` and `dotnet` and the files `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` and `changelog.txt`.
+
+### Build
+
+0. Install .NET SDK 6.0 or above and run the game with BepInEx at least once.
+1. Change `GameFolder` in `CompanionCollision.csproj` line 16 to your game installation path if needed.
+2. Run `dotnet build -c Release` in the `bepInEx` folder.
+3. Find `EsotericEbb.CompanionCollision.dll` in `bin/Release/net6.0`.
+
 ## Credits
 
-The patching is done by xdelta3 3.3.0 by Joshua MacDonald, included here as `xdelta3.exe`.
+The xdelta patching is done by xdelta3 3.3.0 by Joshua MacDonald, included here as `xdelta3.exe`.
 It is licensed under the Apache License 2.0: see `xdelta3-LICENSE.txt`.
