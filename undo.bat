@@ -1,5 +1,5 @@
 @echo off
-set "DATA_FOLDER=%~dp0..\Esoteric Ebb_Data"
+set "DATA_FOLDER=%~dp0Esoteric Ebb_Data"
 
 for %%P in ("%~dp0undo\*.xdelta") do (
     "%~dp0xdelta3.exe" -d -f -s "%DATA_FOLDER%\%%~nP" "%%P" "%DATA_FOLDER%\%%~nP.new"

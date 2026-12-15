@@ -1,13 +1,13 @@
 # Esoteric Ebb Companion Collision Patch
 
-![Preview screenshot](https://github.com/jialiang/EB-Companion-Collision-Patch/blob/master/preview.png?raw=true)
+![Preview screenshot](https://github.com/jialiang/EB-Companion-Collision-Patch/blob/master/preview.png)
 
 This patch makes collision between the cleric and companions less likely.
 
 ## How It Works
 
-The Cleric has a avoidance priority of 50 while Snell and Ettir has 2 and 3 respectively. Lower number means higher priority.
-This means that Snell and Ettir ignores you during path-finding, resulting in them walking into you.
+In the game, the cleric has an avoidance priority of 50 while Snell and Ettir have 2 and 3 respectively. Lower number means higher priority.
+This means that Snell and Ettir ignore you during path-finding, resulting in them walking into you.
 
 This patch sets the cleric's priority to 0. This means:
 
@@ -20,7 +20,7 @@ This patch also increases the radius of the cleric and his companions from 0.25m
 
 ## Requirements
 
-Game version 1.0.3. Newer or older game versions might work if the files in `Esoteric Ebb_Data/level[1-24]` is the same.
+Game version 1.0.3. Newer or older game versions might work if the files `level1` to `level24` and `sharedassets1.assets` in the folder `Esoteric Ebb_Data` are the same.
 
 ## Install
 
@@ -30,15 +30,19 @@ Game version 1.0.3. Newer or older game versions might work if the files in `Eso
 ## Uninstall
 
 1. Same as Install step 1 but with `undo` folder and `undo.bat`
-2. Double-click `undo.bat`.
+2. Run `undo.bat`.
 
 ## Script
 
-Using `patch.py` gives you better control. You would need Python 3.8 or newer installed.
+Using `patch.py` allows you to set your own priority and radius. Use either the script method or xdelta method, not both.
+
+You would need Python 3.8 or newer installed.
 
 - Run `pip install -r requirements.txt` to install UnityPy.
 - Change `GAME_FOLDER` in `patch.py` line 6 to your game installation path if needed.
 - Run `python patch.py`.
+
+To undo, copy and replace with the backups automatically created in the folder `companion-patch-backup`.
 
 ## Credits
 

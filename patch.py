@@ -15,6 +15,9 @@ COMPANION_SCRIPT_NAME = "Companion"
 
 
 def main():
+    if not DATA_FOLDER.exists():
+        raise SystemExit(f"Game data not found at {DATA_FOLDER}: check GAME_FOLDER")
+
     # Game might use either character stored in each level or the shared assets one
     level_paths = [
         *DATA_FOLDER.glob("level*"),
