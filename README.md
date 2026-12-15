@@ -32,6 +32,14 @@ Game version 1.0.3. Newer or older game versions might work if the files in `Eso
 1. Same as Install step 1 but with `undo` folder and `undo.bat`
 2. Double-click `undo.bat`.
 
+## Script
+
+Using `patch.py` gives you better control. You would need Python 3.8 or newer installed.
+
+- Run `pip install -r requirements.txt` to install UnityPy.
+- Change `GAME_FOLDER` in `patch.py` line 6 to your game installation path if needed.
+- Run `python patch.py`.
+
 ## Credits
 
 The patching is done by xdelta3 3.3.0 by Joshua MacDonald, included here as `xdelta3.exe`.
