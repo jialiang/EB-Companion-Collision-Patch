@@ -76,6 +76,14 @@ This patch also increases the radius of the cleric and his companions from 0.25m
 2. Run `dotnet build -c Release` in the `bepInEx` folder.
 3. Find `EsotericEbb.CompanionCollision.dll` in `bin/Release/net6.0`.
 
+### Aside
+
+We need BepInEx Build 738 because it's the first to use Il2CppInterop 1.5.
+
+For context, Unity strips away unused functions, in this case setters and getters for radius and avoidance priority. Given this, if we want to use these functions, BepInEx would need to reconstruct them from the Unity libraries. Also to note, in Unity 6, the aforementioned setters and getters call generic methods (functions with placeholder type T).
+
+Il2CppInterop 1.5 is the earliest version that can reconstruct stripped functions whose code uses generic methods.
+
 ## Credits
 
 The xdelta patching is done by xdelta3 3.3.0 by Joshua MacDonald, included here as `xdelta3.exe`.
